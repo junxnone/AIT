@@ -1,14 +1,23 @@
 /* 页内 TOC（浮动）+ 窄屏侧边栏弹出，样式与 new_kg 保持一致；按钮沿用本站的 .float-btn */
-:root { --n-bg: #fff; --n-sub: #7f8c9a; --n-accent: var(--theme-color, #2f6f4f); }
-html[data-theme="dark"] { --n-bg: #1b1e22; --n-sub: #9aa5b1; --n-accent: #5fd3a6; }
+:root { --n-bg: #fff; --n-fg: #34495e; --n-sub: #7f8c9a; --n-accent: var(--theme-color, #2f6f4f); }
+html[data-theme="dark"] { --n-bg: #1b1e22; --n-fg: #c9d1d9; --n-sub: #9aa5b1; --n-accent: #5fd3a6; }
+
+/* 右下角悬浮按钮统一为透明：无底色、无阴影，只留一圈轮廓；开启状态用强调色 */
+.float-btn {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--n-fg) !important;
+  border: 1.5px solid var(--btn-c, var(--n-fg)) !important;
+}
+.float-btn:hover { opacity: .7; }
 
 /* TOC 按钮：在回到顶部按钮上方 */
 #toc-toggle { bottom: 118px; font: bold 12px/40px sans-serif; }
-body:not(.toc-collapsed) #toc-toggle { border-color: var(--n-accent); color: var(--n-accent); }
+body:not(.toc-collapsed) #toc-toggle { --btn-c: var(--n-accent); color: var(--n-accent) !important; }
 body.toc-empty #toc-toggle { display: none; }
-/* 窄屏才出现的"目录"按钮（宽屏用 docsify 自带的侧边栏） */
-#side-popup-toggle { display: none; font-size: 13px; font-weight: 700; }
-body.side-open #side-popup-toggle { border-color: var(--n-accent); color: var(--n-accent); }
+/* 窄屏才出现的目录按钮，只显示图标（宽屏用 docsify 自带的侧边栏） */
+#side-popup-toggle { display: none; font-size: 20px; }
+body.side-open #side-popup-toggle { --btn-c: var(--n-accent); color: var(--n-accent) !important; }
 
 /* 页内目录：悬浮在正文上，不占宽度 */
 aside.toc-nav {

@@ -98,7 +98,7 @@
     });
 
     // 窄屏：右侧"目录"按钮弹出侧边栏
-    mk('side-popup-toggle', '目录', '显示/隐藏课程目录', function () {
+    mk('side-popup-toggle', '☰', '显示/隐藏课程目录', function () {
       body.classList.toggle('side-open');
       if (body.classList.contains('side-open')) {
         body.classList.add('toc-collapsed');
