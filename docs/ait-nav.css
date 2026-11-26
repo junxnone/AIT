@@ -1,0 +1,42 @@
+/* 页内 TOC（浮动）+ 窄屏侧边栏弹出，样式与 new_kg 保持一致；按钮沿用本站的 .float-btn */
+:root { --n-bg: #fff; --n-sub: #7f8c9a; --n-accent: var(--theme-color, #2f6f4f); }
+html[data-theme="dark"] { --n-bg: #1b1e22; --n-sub: #9aa5b1; --n-accent: #5fd3a6; }
+
+/* TOC 按钮：在回到顶部按钮上方 */
+#toc-toggle { bottom: 118px; font: bold 12px/40px sans-serif; }
+body:not(.toc-collapsed) #toc-toggle { border-color: var(--n-accent); color: var(--n-accent); }
+body.toc-empty #toc-toggle { display: none; }
+/* 窄屏才出现的"目录"按钮（宽屏用 docsify 自带的侧边栏） */
+#side-popup-toggle { display: none; font-size: 13px; font-weight: 700; }
+body.side-open #side-popup-toggle { border-color: var(--n-accent); color: var(--n-accent); }
+
+/* 页内目录：悬浮在正文上，不占宽度 */
+aside.toc-nav {
+  position: fixed; right: 70px; bottom: 0; z-index: 40;
+  width: max-content; min-width: 100px; max-width: 250px; max-height: calc(100% - 110px);
+  overflow: auto; padding: 8px 10px; font-size: .82em; line-height: 1.5;
+  background: var(--n-bg); border-radius: 6px; box-shadow: 0 1px 6px rgba(0, 0, 0, .15);
+}
+.page_toc div { margin: 2px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.page_toc a { color: var(--n-sub); text-decoration: none; }
+.page_toc a.active { color: var(--n-accent); font-weight: 700; }
+.page_toc .l3 { padding-left: 10px; }
+.page_toc .l4 { padding-left: 20px; }
+.page_toc .l5 { padding-left: 30px; }
+.page_toc .l6 { padding-left: 40px; }
+body.toc-collapsed aside.toc-nav, body.toc-empty aside.toc-nav { display: none; }
+
+@media screen and (max-width: 768px) {
+  #toc-toggle { bottom: 104px; font-size: 11px; line-height: 36px; }
+  #side-popup-toggle { display: block; bottom: 150px; line-height: 36px; }
+  aside.toc-nav { right: 58px; }
+  /* 侧边栏变成右侧弹出面板（和 TOC 一样的位置），点击文章后自动收起 */
+  .sidebar-toggle { display: none !important; }
+  .sidebar {
+    display: none; position: fixed !important; top: auto !important; left: auto !important;
+    right: 58px !important; bottom: 0 !important; z-index: 45;
+    width: min(80vw, 320px) !important; height: auto !important; max-height: calc(100% - 110px) !important;
+    transform: none !important; border: 0 !important; border-radius: 6px; box-shadow: 0 1px 8px rgba(0, 0, 0, .25);
+  }
+  body.side-open .sidebar { display: block; }
+}
